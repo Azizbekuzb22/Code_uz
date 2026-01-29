@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Testlar | Code Uz</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .test-card {
+            background: var(--dark-surface);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .test-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+            box-shadow: 0 10px 30px rgba(0, 210, 255, 0.2);
+        }
+
+        .test-icon {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .test-info h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: white;
+        }
+
+        .test-info p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+        }
+
+        .test-btn {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 10px 25px;
+            border-radius: 30px;
+            font-weight: bold;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        .test-card:hover .test-btn {
+            background: #fff;
+            color: #000;
+        }
+
+        .test-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(0, 210, 255, 0.1);
+            color: var(--primary);
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-logo">
+                <i class="fas fa-code"></i>
+                <span>Code Uz</span>
+            </div>
+            <nav class="sidebar-menu">
+                <a href="index.html" class="menu-item">
+                    <i class="fas fa-home"></i>
+                    <span>Bosh Sahifa</span>
+                </a>
+                <a href="course.html?type=python" class="menu-item">
+                    <i class="fab fa-python"></i>
+                    <span>Python</span>
+                </a>
+                <a href="course.html?type=cpp" class="menu-item">
+                    <i class="fas fa-code"></i>
+                    <span>C++</span>
+                </a>
+                <a href="course.html?type=js" class="menu-item">
+                    <i class="fab fa-js"></i>
+                    <span>JavaScript</span>
+                </a>
+                <a href="course.html?type=web" class="menu-item">
+                    <i class="fab fa-css3-alt"></i>
+                    <span>CSS</span>
+                </a>
+                <a href="course.html?type=php" class="menu-item">
+                    <i class="fab fa-php"></i>
+                    <span>PHP</span>
+                </a>
+                <a href="developer.html" class="menu-item">
+                    <i class="fas fa-lightbulb"></i>
+                    <span>Dasturchi maslahatlari</span>
+                </a>
+                <a href="tests.html" class="menu-item active">
+                    <i class="fas fa-vial"></i>
+                    <span>Testlar</span>
+                </a>
+                <a href="tasks.html" class="menu-item">
+                    <i class="fas fa-tasks"></i>
+                    <span>Topshiriqlar</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-header">
+                <div class="search-box-header">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="globalSearch" placeholder="Qidirish...">
+                </div>
+                <div class="header-actions">
+                    <button id="themeToggle" class="theme-btn">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                </div>
+            </header>
+            <button class="menu-toggle"><i class="fas fa-bars"></i></button>
+
+            <div class="reveal">
+                <h2 class="section-title">Bilimingizni sinab ko'ring</h2>
+                <div class="grid">
+                    <!-- Python Test -->
+                    <a href="quiz.html?type=python" class="test-card">
+                        <div class="test-badge">8 ta savol</div>
+                        <div class="test-icon"><i class="fab fa-python"></i></div>
+                        <div class="test-info">
+                            <h3>Python Testi</h3>
+                            <p>Asosiy tushunchalar, listlar va funksiyalar</p>
+                            <span class="test-btn">Boshlash</span>
+                        </div>
+                    </a>
+
+                    <!-- C++ Test -->
+                    <a href="quiz.html?type=cpp" class="test-card">
+                        <div class="test-badge">6 ta savol</div>
+                        <div class="test-icon"><i class="fas fa-code"></i></div>
+                        <div class="test-info">
+                            <h3>C++ Testi</h3>
+                            <p>Sintaktik asoslar va algoritmlar</p>
+                            <span class="test-btn">Boshlash</span>
+                        </div>
+                    </a>
+
+                    <!-- JS Test -->
+                    <a href="quiz.html?type=js" class="test-card">
+                        <div class="test-badge">7 ta savol</div>
+                        <div class="test-icon"><i class="fab fa-js"></i></div>
+                        <div class="test-info">
+                            <h3>JavaScript Testi</h3>
+                            <p>DOM, Asinxronlik va ES6+</p>
+                            <span class="test-btn">Boshlash</span>
+                        </div>
+                    </a>
+
+                    <!-- PHP Test -->
+                    <a href="quiz.html?type=php" class="test-card">
+                        <div class="test-badge">6 ta savol</div>
+                        <div class="test-icon"><i class="fab fa-php"></i></div>
+                        <div class="test-info">
+                            <h3>PHP Testi</h3>
+                            <p>Backend asoslari va MySQL</p>
+                            <span class="test-btn">Boshlash</span>
+                        </div>
+                    </a>
+
+                    <!-- CSS Test -->
+                    <a href="quiz.html?type=css" class="test-card">
+                        <div class="test-badge">4 ta savol</div>
+                        <div class="test-icon"><i class="fab fa-css3-alt"></i></div>
+                        <div class="test-info">
+                            <h3>CSS Testi</h3>
+                            <p>Selektorlar, Flexbox va Grid</p>
+                            <span class="test-btn">Boshlash</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <div class="reveal" style="margin-top: 50px;">
+                <h2 class="section-title">Nega test ishlash kerak?</h2>
+                <div class="grid">
+                    <div class="lang-card">
+                        <i class="fas fa-brain"
+                            style="font-size: 2rem; color: var(--primary); margin-bottom: 15px; display: block;"></i>
+                        <h3>Xotirani mustahkamlash</h3>
+                        <p>O'rgangan ma'lumotlaringizni eslab qolish darajasini oshiradi.</p>
+                    </div>
+                    <div class="lang-card">
+                        <i class="fas fa-check-double"
+                            style="font-size: 2rem; color: var(--primary); margin-bottom: 15px; display: block;"></i>
+                        <h3>Xatolarni aniqlash</h3>
+                        <p>Qaysi mavzularda bo'shliqlaringiz borligini ko'rsatib beradi.</p>
+                    </div>
+                    <div class="lang-card">
+                        <i class="fas fa-medal"
+                            style="font-size: 2rem; color: var(--primary); margin-bottom: 15px; display: block;"></i>
+                        <h3>Sertifikatga tayyorgarlik</h3>
+                        <p>Professional darajadagi imtihonlarga o'zingizni tayyorlaysiz.</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Reveal animation helper
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Ishlash - Code Uz</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/quiz.css">
+    <script src="js/script.js"></script>
+</head>
+
+<body>
+    <div class="layout">
+        <aside class="sidebar">
+            <div class="sidebar-logo">
+                <i class="fas fa-code"></i>
+                <span>Code Uz</span>
+            </div>
+            <nav class="sidebar-menu">
+                <a href="index.html" class="menu-item">
+                    <i class="fas fa-home"></i>
+                    <span>Bosh Sahifa</span>
+                </a>
+                <a href="course.html?type=python" class="menu-item">
+                    <i class="fab fa-python"></i>
+                    <span>Python</span>
+                </a>
+                <a href="course.html?type=cpp" class="menu-item">
+                    <i class="fas fa-code"></i>
+                    <span>C++</span>
+                </a>
+                <a href="course.html?type=js" class="menu-item">
+                    <i class="fab fa-js"></i>
+                    <span>JavaScript</span>
+                </a>
+                <a href="course.html?type=web" class="menu-item">
+                    <i class="fab fa-css3-alt"></i>
+                    <span>CSS</span>
+                </a>
+                <a href="course.html?type=php" class="menu-item">
+                    <i class="fab fa-php"></i>
+                    <span>PHP</span>
+                </a>
+                <a href="developer.html" class="menu-item">
+                    <i class="fas fa-lightbulb"></i>
+                    <span>Dasturchi maslahatlari</span>
+                </a>
+                <a href="tests.html" class="menu-item active">
+                    <i class="fas fa-vial"></i>
+                    <span>Testlar</span>
+                </a>
+                <a href="tasks.html" class="menu-item">
+                    <i class="fas fa-tasks"></i>
+                    <span>Topshiriqlar</span>
+                </a>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <button class="menu-toggle"><i class="fas fa-bars"></i></button>
+            <div id="quiz-container" class="quiz-box fade-in">
+                <!-- Quiz Title and Progress -->
+                <div class="quiz-header">
+                    <h2 id="quiz-title">Test yuklanmoqda...</h2>
+                    <div class="progress-bar-container">
+                        <div id="progress-bar" class="progress-bar" style="width: 0%;"></div>
+                    </div>
+                    <div class="quiz-stats">
+                        <span id="question-count">Savol: 0/0</span>
+                    </div>
+                </div>
+
+                <!-- Quiz Question -->
+                <div id="quiz-body" class="quiz-body">
+                    <div id="question-text" class="question-text"></div>
+                    <div id="options-container" class="options-grid">
+                        <!-- Options will be injected here -->
+                    </div>
+                </div>
+
+                <!-- Quiz Footer -->
+                <div class="quiz-footer">
+                    <button id="next-btn" class="next-btn" disabled>Keyingisi <i
+                            class="fas fa-arrow-right"></i></button>
+                    <button id="restart-btn" class="restart-btn" style="display: none;">Qayta boshlash</button>
+                </div>
+            </div>
+
+
+
+            <!-- Result Screen -->
+            <div id="result-screen" class="result-box slide-up" style="display: none;">
+                <div class="result-icon">
+                    <i class="fas fa-trophy"></i>
+                </div>
+                <h2>Yakunlandi!</h2>
+                <p id="final-score" class="final-score">Siz 10 ta savoldan 8 tasiga to'g'ri javob berdingiz.</p>
+                <div class="result-actions">
+                    <a href="tests.html" class="back-btn">Boshqa testlar</a>
+                    <button id="retry-btn" class="retry-btn">Qayta urinish</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/videos.js"></script>
+    <script src="js/tests_data.js"></script>
+    <script src="js/quiz.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Code Uz - Loyiha Tekshiruvi</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 900px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        h1 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 2.5rem;
+        }
+
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 1.1rem;
+        }
+
+        .status {
+            background: #f0f9ff;
+            border-left: 4px solid #00d2ff;
+            padding: 20px;
+            margin-bottom: 30px;
+            border-radius: 8px;
+        }
+
+        .success {
+            color: #059669;
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+
+        .pages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .page-link {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 20px;
+            border-radius: 12px;
+            text-decoration: none;
+            text-align: center;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .page-link:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .features {
+            background: #f9fafb;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+
+        .features h2 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+
+        .features ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .features li {
+            padding: 8px 0;
+            color: #555;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .features li::before {
+            content: "✓";
+            color: #059669;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .note {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            border-radius: 8px;
+            color: #856404;
+            margin-top: 20px;
+        }
+
+        .note strong {
+            display: block;
+            margin-bottom: 5px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>🚀 Code Uz Platform</h1>
+        <p class="subtitle">Frontend Dasturlash Ta'lim Platformasi</p>
+
+        <div class="status">
+            <div class="success">✅ Loyiha muvaffaqiyatli yaratildi!</div>
+            <p>Barcha sahifalar va funksiyalar tayyor. Platformani sinab ko'ring!</p>
+        </div>
+
+        <div class="features">
+            <h2>📋 Loyiha Xususiyatlari</h2>
+            <ul>
+                <li>Zamonaviy va chiroyli dizayn</li>
+                <li>To'liq responsive (mobil, planshet, desktop)</li>
+                <li>Tungi/Kunduzgi rejim</li>
+                <li>50+ video darslar (Python, C++, JS, CSS, PHP)</li>
+                <li>Interaktiv testlar</li>
+                <li>Profil va progress tracking</li>
+                <li>Qidiruv funksiyasi</li>
+                <li>Izohlar tizimi</li>
+                <li>LocalStorage bilan ma'lumot saqlash</li>
+            </ul>
+        </div>
+
+        <h2 style="color: #333; margin-bottom: 15px;">🔗 Sahifalar</h2>
+        <div class="pages-grid">
+            <a href="login.html" class="page-link">
+                🔐 Login
+            </a>
+            <a href="index.html" class="page-link">
+                🏠 Bosh Sahifa
+            </a>
+            <a href="course.html?type=python" class="page-link">
+                🐍 Python Darslari
+            </a>
+            <a href="tests.html" class="page-link">
+                📝 Testlar
+            </a>
+            <a href="profile.html" class="page-link">
+                👤 Profil
+            </a>
+            <a href="search.html" class="page-link">
+                🔍 Qidiruv
+            </a>
+            <a href="developer.html" class="page-link">
+                💡 Developer Path
+            </a>
+            <a href="contact.html" class="page-link">
+                ✉️ Bog'lanish
+            </a>
+        </div>
+
+        <div class="note">
+            <strong>⚠️ Eslatma:</strong>
+            Login sahifasida "Demo Kirish" tugmasini bosish orqali platforma imkoniyatlarini sinab ko'ring.
+            <br><br>
+            Barcha ma'lumotlar LocalStorage da saqlanadi, shuning uchun backend kerak emas!
+        </div>
+
+        <div style="margin-top: 30px; text-align: center; color: #666;">
+            <p>Yaratuvchi: <strong>Azizbekuzb</strong></p>
+            <p style="margin-top: 5px;">Telegram: <a href="https://t.me/Azikbo"
+                    style="color: #667eea; text-decoration: none;">@Azikbo</a></p>
+        </div>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Qidiruv | Code Uz</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js"></script>
+    <style>
+        .search-header {
+            margin-bottom: 30px;
+        }
+
+        .search-bar-container {
+            display: flex;
+            gap: 10px;
+            max-width: 600px;
+            margin-bottom: 30px;
+        }
+
+        .search-input {
+            flex: 1;
+            padding: 15px 20px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: var(--dark-surface);
+            color: white;
+            font-size: 1rem;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .search-btn {
+            padding: 0 25px;
+            border-radius: 10px;
+            border: none;
+            background: var(--primary);
+            color: white;
+            font-size: 1.1rem;
+            cursor: pointer;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 50px;
+            color: var(--text-secondary);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-logo">
+                <i class="fas fa-code"></i>
+                <span>Code Uz</span>
+            </div>
+            <nav class="sidebar-menu">
+                <a href="index.html" class="menu-item">
+                    <i class="fas fa-home"></i>
+                    <span>Bosh Sahifa</span>
+                </a>
+                <a href="course.html?type=python" class="menu-item">
+                    <i class="fab fa-python"></i>
+                    <span>Python</span>
+                </a>
+                <a href="course.html?type=cpp" class="menu-item">
+                    <i class="fas fa-code"></i>
+                    <span>C++</span>
+                </a>
+                <a href="course.html?type=js" class="menu-item">
+                    <i class="fab fa-js"></i>
+                    <span>JavaScript</span>
+                </a>
+                <a href="course.html?type=web" class="menu-item">
+                    <i class="fab fa-css3-alt"></i>
+                    <span>CSS</span>
+                </a>
+                <a href="course.html?type=php" class="menu-item">
+                    <i class="fab fa-php"></i>
+                    <span>PHP</span>
+                </a>
+                <a href="developer.html" class="menu-item">
+                    <i class="fas fa-lightbulb"></i>
+                    <span>Dasturchi maslahatlari</span>
+                </a>
+                <a href="tests.html" class="menu-item">
+                    <i class="fas fa-vial"></i>
+                    <span>Testlar</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="search-header">
+                <h2 class="section-title">Qidiruv</h2>
+                <form class="search-bar-container" onsubmit="handleSearch(event)">
+                    <input type="text" id="globalSearch" class="search-input" placeholder="Saytdan qidirish...">
+                    <button type="submit" class="search-btn"><i class="fas fa-search"></i></button>
+                </form>
+                <div class="header-actions" style="display: flex; gap: 15px; align-items: center;">
+                    <button id="themeToggle" class="theme-btn"
+                        style="background: var(--glass); border: 1px solid var(--glass-border); color: var(--text-primary); padding: 8px 12px; border-radius: 10px; cursor: pointer;">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                </div>
+            </div>
+            <button class="menu-toggle"><i class="fas fa-bars"></i></button>
+
+            <div id="resultsCount" style="margin-bottom: 20px; color: var(--text-secondary);"></div>
+
+            <div class="grid" id="searchGrid">
+                <!-- Javascript will populate this -->
+            </div>
+        </main>
+    </div>
+
+    </div>
+
+    <script src="js/videos.js"></script>
+    <script>
+        // Parse URL Query
+        const urlParams = new URLSearchParams(window.location.search);
+        const query = urlParams.get('q') || '';
+
+        document.getElementById('globalSearch').value = query;
+
+        function handleSearch(e) {
+            e.preventDefault();
+            const val = document.getElementById('globalSearch').value;
+            window.location.href = `search.html?q=${encodeURIComponent(val)}`;
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            if (!query) return;
+
+            const lowerQuery = query.toLowerCase();
+            const grid = document.getElementById('searchGrid');
+
+            // Check results first for the count and empty state
+            const results = videos.filter(v =>
+                v.title.toLowerCase().includes(lowerQuery) ||
+                v.description.toLowerCase().includes(lowerQuery)
+            );
+
+            document.getElementById('resultsCount').innerText = `${results.length} ta natija topildi: "${query}"`;
+
+            if (results.length === 0) {
+                grid.style.display = 'block';
+                grid.innerHTML = `
+                    <div class="empty-state reveal">
+                        <i class="fas fa-search"></i>
+                        <h3>Hech narsa topilmadi</h3>
+                        <p>Boshqa so'z bilan qidirib ko'ring.</p>
+                    </div>
+                `;
+            } else {
+                renderVideoGrid('searchGrid', v =>
+                    v.title.toLowerCase().includes(lowerQuery) ||
+                    v.description.toLowerCase().includes(lowerQuery)
+                );
+                // Add reveal to cards
+                document.querySelectorAll('.video-card').forEach(c => c.classList.add('reveal'));
+            }
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kurs Darslari | Code Uz</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <a href="#main" class="skip-link">Sahifaga o'tish</a>
+    <div class="layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-logo">
+                <i class="fas fa-code"></i>
+                <span>Code Uz</span>
+            </div>
+            <nav class="sidebar-menu">
+                <a href="index.html" class="menu-item">
+                    <i class="fas fa-home"></i>
+                    <span>Bosh Sahifa</span>
+                </a>
+                <a href="course.html?type=python" class="menu-item" id="menu-python">
+                    <i class="fab fa-python"></i>
+                    <span>Python</span>
+                </a>
+                <a href="course.html?type=cpp" class="menu-item" id="menu-cpp">
+                    <i class="fas fa-code"></i>
+                    <span>C++</span>
+                </a>
+                <a href="course.html?type=js" class="menu-item" id="menu-js">
+                    <i class="fab fa-js"></i>
+                    <span>JavaScript</span>
+                </a>
+                <a href="course.html?type=web" class="menu-item" id="menu-web">
+                    <i class="fab fa-css3-alt"></i>
+                    <span>CSS</span>
+                </a>
+                <a href="course.html?type=php" class="menu-item" id="menu-php">
+                    <i class="fab fa-php"></i>
+                    <span>PHP</span>
+                </a>
+                <a href="developer.html" class="menu-item" id="menu-dev">
+                    <i class="fas fa-lightbulb"></i>
+                    <span>Dasturchi maslahatlari</span>
+                </a>
+                <a href="tests.html" class="menu-item">
+                    <i class="fas fa-vial"></i>
+                    <span>Testlar</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main id="main" class="main-content">
+            <header class="top-header">
+                <div class="search-box-header">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="globalSearch" placeholder="Video qidirish (shu bo'limdan)...">
+                </div>
+                <div class="header-actions" style="display: flex; gap: 15px; align-items: center;">
+                    <button id="themeToggle" class="theme-btn"
+                        style="background: var(--glass); border: 1px solid var(--glass-border); color: var(--text-primary); padding: 8px 12px; border-radius: 10px; cursor: pointer;">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                </div>
+            </header>
+
+            <button class="menu-toggle"><i class="fas fa-bars"></i></button>
+
+            <div class="channel-header reveal" id="courseHeader"
+                style="background: linear-gradient(to right, #1e3c72, #2a5298);">
+                <div class="channel-avatar">
+                    <i id="courseIcon" class="fas fa-terminal"></i>
+                </div>
+                <div class="channel-info">
+                    <h1 id="courseTitle">Kurs nomi</h1>
+                    <p id="courseDesc">Kurs tavsifi bu yerda ko'rinadi.</p>
+                </div>
+            </div>
+
+            <!-- LANGUAGE INFO SECTION -->
+            <div class="reveal" id="languageInfo"
+                style="background: rgba(255,255,255,0.05); padding: 25px; border-radius: 12px; margin: 30px 0; border: 1px solid rgba(255,255,255,0.1);">
+                <h2 style="margin-top: 0; color: var(--primary); margin-bottom: 15px;">
+                    <i id="langInfoIcon" class="fas fa-info-circle"></i> <span id="langInfoTitle">Bu dasturlash tili
+                        haqida</span>
+                </h2>
+                <p id="langInfoText" style="color: var(--text-secondary); line-height: 1.8; margin: 0;">Dasturlash tili
+                    haqida ma'lumot...</p>
+
+                <div
+                    style="margin-top: 20px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.1); display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 15px;">
+                    <div style="text-align: center;">
+                        <div style="font-size: 2rem; margin-bottom: 8px;" id="langDifficulty">⭐⭐</div>
+                        <div style="color: var(--text-secondary); font-size: 0.9rem;">Qiyinchilik</div>
+                    </div>
+                    <div style="text-align: center;">
+                        <div style="font-size: 2rem; margin-bottom: 8px;" id="langUsage">💼</div>
+                        <div style="color: var(--text-secondary); font-size: 0.9rem;">Foydalanish</div>
+                    </div>
+                    <div style="text-align: center;">
+                        <div style="font-size: 2rem; margin-bottom: 8px;" id="langSpeed">⚡</div>
+                        <div style="color: var(--text-secondary); font-size: 0.9rem;">Tezlik</div>
+                    </div>
+                    <div style="text-align: center;">
+                        <div style="font-size: 2rem; margin-bottom: 8px;" id="langDemand">📊</div>
+                        <div style="color: var(--text-secondary); font-size: 0.9rem;">Talabi</div>
+                    </div>
+                </div>
+            </div>
+
+            <h2 class="section-title reveal">Barcha Darslar</h2>
+            <div class="grid reveal" id="courseGrid">
+                <!-- Javascript will populate this -->
+            </div>
+        </main>
+    </div>
+
+    <div id="toastContainer" class="toast-container"></div>
+
+    <script src="js/videos.js"></script>
+    <script>
+        console.log('Videos loaded:', typeof window.videos, window.videos ? window.videos.length : 'undefined');
+    </script>
+    <script src="js/script.js"></script>
+    <!-- React CDN + app (progressive enhancement) -->
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="js/react-app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log('DOMContentLoaded fired, React:', !!window.React, 'ReactDOM:', !!window.ReactDOM, 'VideoGrid:', !!window.VideoGrid, 'videos:', window.videos ? window.videos.length : 'undefined');
+            const urlParams = new URLSearchParams(window.location.search);
+            const type = urlParams.get('type') || 'python';
+
+            // Set Active Menu
+            const activeMenu = document.getElementById(`menu-${type}`);
+            if (activeMenu) activeMenu.classList.add('active');
+
+            // Course Details Map
+            const courseDetails = {
+                'python': {
+                    title: 'Python Darslari',
+                    desc: 'Python dasturlash tilini 0 dan professional darajagacha o\'rganing.',
+                    icon: 'fab fa-python',
+                    color: '#FFD43B',
+                    bg: 'linear-gradient(to right, #1e3c72, #2a5298)',
+                    info: 'Python - bu UNIVERSAL dasturlash tili! Data Science, Web Backend, AI, Automation - barcha joyda ishlatiladi. Ingliz kemasida yozilgan, o\'qish oson, batafsil dokumentatsiya mavjud. Boshlang\'ichlar uchun IDEAL til!',
+                    difficulty: '⭐⭐ Oson',
+                    usage: '💼 Data Science, Web, AI',
+                    speed: '⚡ O\'rta',
+                    demand: '📊 Juda yuqori'
+                },
+                'cpp': {
+                    title: 'C++ va Algoritmlar',
+                    desc: 'Dasturlash asoslari va algoritmlarni C++ tilida o\'rganing.',
+                    icon: 'fas fa-code',
+                    color: '#659ad2',
+                    bg: 'linear-gradient(to right, #004d7a, #0087cb)',
+                    info: 'C++ - TEZLIK va SAMARADORLIKNING BEHUDI! Muhandislik, O\'yinlar, Sistema dasturlash uchun eng yaxshi. Algoritmlar va Data Structures\'ni o\'rganish uchun PERFECT. Qiyin lekin QO\'VVA to\'la!',
+                    difficulty: '⭐⭐⭐⭐ Qiyin',
+                    usage: '💼 O\'yinlar, Sistema, AI',
+                    speed: '⚡⚡⚡ Juda tez',
+                    demand: '📊 Yuqori'
+                },
+                'js': {
+                    title: 'JavaScript Darslari',
+                    desc: 'Zamonaviy Web dasturlash asosi bo\'lgan JS tili darslari.',
+                    icon: 'fab fa-js',
+                    color: '#f7df1e',
+                    bg: 'linear-gradient(to right, #333, #000)',
+                    info: 'JavaScript - WEB DUNYO\'S SULTONI! Frontend, Backend (Node.js), Mobile (React Native) - hammada ishlatiladi. HAMMA BRAUZERDA ISHLAB KETADI. Web\'da yanglash uchun ZARUR shunga qaramay SODDA!',
+                    difficulty: '⭐⭐⭐ O\'rta',
+                    usage: '💼 Web Frontend, Backend',
+                    speed: '⚡⚡ Tez',
+                    demand: '📊 Eng yuqori'
+                },
+                'web': {
+                    title: 'CSS va Dizayn',
+                    desc: 'Veb sahifalarga zamonaviy ko\'rinish berishni o\'rganing.',
+                    icon: 'fab fa-css3-alt',
+                    color: '#264de4',
+                    bg: 'linear-gradient(to right, #2980b9, #6dd5fa)',
+                    info: 'CSS - WEB DESIGN\'INS USTASI! HTML\'ga RANGI, TURA, ANIMATSIYA beradi. RESPONSIVE DESIGN (telefon, plansheta adaptatsiya) uchun ASOSIY. Grid, Flexbox, Animations - barcha narsaning asosi CSS\'da!',
+                    difficulty: '⭐⭐ Oson',
+                    usage: '💼 Web Design, UI',
+                    speed: '⚡⚡⚡ Juda tez',
+                    demand: '📊 Yuqori'
+                },
+                'php': {
+                    title: 'PHP Backend',
+                    desc: 'Server tomonlama dasturlash va ma\'lumotlar bazasi.',
+                    icon: 'fab fa-php',
+                    color: '#777bb4',
+                    bg: 'linear-gradient(to right, #4f5b93, #24293e)',
+                    info: 'PHP - SERVER-SIDE DASTURLASH\'INS KLASSIKI! WordPress, Facebook, Dropbox - hammasida PHP! Database (MySQL) bilan oson ishlash. Hosting\'larda server\'da to\'g\'ridan-to\'g\'ri bajariladi. PRAKTIK va TEZKOR!',
+                    difficulty: '⭐⭐⭐ O\'rta',
+                    usage: '💼 Web Backend, CMS',
+                    speed: '⚡⚡ Tez',
+                    demand: '📊 O\'rta-Yuqori'
+                },
+            };
+
+            const details = courseDetails[type] || courseDetails['python'];
+
+            document.getElementById('courseTitle').innerText = details.title;
+            document.getElementById('courseDesc').innerText = details.desc;
+            document.getElementById('langInfoTitle').innerText = details.title + ' - Nima?';
+            document.getElementById('langInfoText').innerText = details.info;
+            document.getElementById('langDifficulty').innerText = details.difficulty;
+            document.getElementById('langUsage').innerText = details.usage;
+            document.getElementById('langSpeed').innerText = details.speed;
+            document.getElementById('langDemand').innerText = details.demand;
+
+            const iconElem = document.getElementById('courseIcon');
+            iconElem.className = details.icon;
+            iconElem.style.color = details.color;
+            document.getElementById('courseHeader').style.background = details.bg;
+
+            // Try React first, fall back to plain JS
+            const mount = document.getElementById('courseGrid');
+            if(mount && window.React && window.ReactDOM && window.VideoGrid) {
+                try {
+                    // Clear the container first
+                    mount.innerHTML = '';
+                    const root = ReactDOM.createRoot(mount);
+                    root.render(React.createElement(window.VideoGrid, { category: type }));
+                } catch(e) {
+                    console.warn('React mount failed, falling back to plain JS', e);
+                    // Fallback to plain JavaScript rendering
+                    renderVideoGrid('courseGrid', v => v.category === type);
+                }
+            } else {
+                // Fallback to plain JavaScript rendering
+                renderVideoGrid('courseGrid', v => v.category === type);
+            }
+        });
+    </script>
+</body>
+
+</html>

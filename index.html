@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Code Uz - Dasturlash Darslari</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <script>
+        // Immediate redirect if not logged in
+        if (localStorage.getItem('isLoggedIn') !== 'true' && !window.location.search.includes('dev=true')) {
+            window.location.href = 'login.html';
+        }
+    </script>
+</head>
+
+<body>
+    <a href="#main" class="skip-link">Sahifaga o'tish</a>
+    <div class="layout">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-logo">
+                <i class="fas fa-code"></i>
+                <span>Code Uz</span>
+            </div>
+            <nav class="sidebar-menu">
+                <a href="index.html" class="menu-item active">
+                    <i class="fas fa-home"></i>
+                    <span>Bosh Sahifa</span>
+                </a>
+                <a href="course.html?type=python" class="menu-item">
+                    <i class="fab fa-python"></i>
+                    <span>Python</span>
+                </a>
+                <a href="course.html?type=cpp" class="menu-item">
+                    <i class="fas fa-code"></i>
+                    <span>C++</span>
+                </a>
+                <a href="course.html?type=js" class="menu-item">
+                    <i class="fab fa-js"></i>
+                    <span>JavaScript</span>
+                </a>
+                <a href="course.html?type=web" class="menu-item">
+                    <i class="fab fa-css3-alt"></i>
+                    <span>CSS</span>
+                </a>
+                <a href="course.html?type=php" class="menu-item">
+                    <i class="fab fa-php"></i>
+                    <span>PHP</span>
+                </a>
+                <a href="developer.html" class="menu-item" id="menu-dev">
+                    <i class="fas fa-lightbulb"></i>
+                    <span>Dasturchi maslahatlari</span>
+                </a>
+                <a href="tests.html" class="menu-item">
+                    <i class="fas fa-vial"></i>
+                    <span>Testlar</span>
+                </a>
+                <a href="tasks.html" class="menu-item"
+                    style="background: linear-gradient(90deg, rgba(255,215,0,0.2), rgba(255,165,0,0.2)); border-left: 3px solid #ffd700;">
+                    <i class="fas fa-tasks" style="color: #ffd700;"></i>
+                    <span style="color: #ffd700; font-weight: bold;">📋 Topshiriqlar</span>
+                </a>
+
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main id="main" class="main-content">
+            <header class="top-header">
+                <div class="search-box-header">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="globalSearch" placeholder="Video qidirish (shu bo'limdan)...">
+                </div>
+                <div class="header-actions" style="display: flex; gap: 15px; align-items: center;">
+                    <a href="profile.html" id="profileHeaderLink" class="theme-btn"
+                        style="text-decoration: none; padding: 0;">
+                        <!-- JS will inject profile avatar here if preferred, but we start with a default -->
+                        <i class="fas fa-user"></i>
+                    </a>
+                    <button id="themeToggle" class="theme-btn">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                </div>
+            </header>
+            <button class="menu-toggle"><i class="fas fa-bars"></i></button>
+
+            <!-- Hero Section -->
+            <div class="user-panel reveal"
+                style="padding: 60px; height: 400px; background: linear-gradient(135deg, rgba(0, 210, 255, 0.1) 0%, rgba(255, 0, 122, 0.1) 100%); flex-direction: column; align-items: center; justify-content: center; text-align: center;">
+                <div class="hero-content">
+                    <h1
+                        style="font-size: 3.5rem; font-weight: 900; background: linear-gradient(to right, #00d2ff, #3a7bd5, #ff007a); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 10px;">
+                        Xush Kelibsiz, <span id="userWelcomeName">Mehmon</span>!</h1>
+                    <p class="hero-subtitle"
+                        style="font-size: 1.2rem; color: var(--text-secondary); max-width: 600px; margin: 0 auto;">
+                        Kelajakni biz bilan birga kodlang.</p>
+                </div>
+
+                <div class="overall-progress" style="width: 100%; max-width: 400px; margin-top: 20px;">
+                    <div
+                        style="display: flex; justify-content: space-between; font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 8px;">
+                        <span>Umumiy o'zlashtirish</span>
+                        <span id="progressPercent">0%</span>
+                    </div>
+                    <div
+                        style="width: 100%; height: 8px; background: rgba(255,255,255,0.1); border-radius: 10px; overflow: hidden;">
+                        <div id="progressBarFill"
+                            style="width: 0%; height: 100%; background: linear-gradient(to right, var(--primary), var(--secondary)); transition: width 1s ease-in-out;">
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-stats user-stats" style="margin-top: 30px;">
+                    <div class="stat-item float-anim">
+                        <span class="stat-value" id="statsWatchedCount">0</span>
+                        <span class="stat-label">Videolar</span>
+                    </div>
+                    <div class="stat-item float-anim" style="animation-delay: 0.5s;">
+                        <span class="stat-value" id="statsQuizCount">0</span>
+                        <span class="stat-label">Testlar</span>
+                    </div>
+                    <div class="stat-item float-anim" style="animation-delay: 1s;">
+                        <div class="level-badge" id="userLevel"
+                            style="background: var(--primary); color: white; padding: 2px 10px; border-radius: 20px; font-size: 0.8rem; margin-bottom: 5px;">
+                            Level 1</div>
+                        <span class="stat-value" id="userXP">0 XP</span>
+                        <div
+                            style="width: 100px; height: 4px; background: rgba(255,255,255,0.1); border-radius: 2px; margin-top: 5px; overflow: hidden;">
+                            <div id="xpProgressFill"
+                                style="width: 0%; height: 100%; background: var(--secondary); transition: width 0.5s;">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PROMINENT TASKS SECTION -->
+            <div class="reveal" style="margin: 40px 0;">
+                <div style="background: linear-gradient(135deg, rgba(255,215,0,0.2) 0%, rgba(255,165,0,0.2) 100%); 
+                            border: 2px solid #ffd700; border-radius: 15px; padding: 30px; text-align: center;">
+                    <h2 style="font-size: 2rem; color: #ffd700; margin: 0 0 10px 0; font-weight: 900;">
+                        <i class="fas fa-star"></i> Sizga Topshiriqlar Yuborildi!
+                    </h2>
+                    <p style="color: var(--text-secondary); margin: 10px 0 20px 0; font-size: 1.1rem;">
+                        O'qituvchi siz uchun yangi topshiriqlar yaratdi. Ularni ko'rish va tashlash uchun bosing!
+                    </p>
+                    <a href="tasks.html"
+                        style="display: inline-block; background: linear-gradient(90deg, #ffd700, #ff8c00); 
+                       color: black; padding: 15px 35px; border-radius: 25px; text-decoration: none; 
+                       font-weight: bold; font-size: 1.1rem; transition: 0.3s; box-shadow: 0 5px 15px rgba(255,215,0,0.3);">
+                        <i class="fas fa-clipboard-list"></i> Topshiriqlarni Ko'rish
+                    </a>
+                </div>
+            </div>
+
+            <!-- Language Cards Grid -->
+            <div class="reveal">
+                <h2 class="section-title">Kurslar Bo'limi</h2>
+                <div class="lang-grid">
+                    <a href="course.html?type=python" class="lang-card">
+                        <div class="lang-icon python-icon float-anim"><i class="fab fa-python"></i></div>
+                        <h3>Python Darslari</h3>
+                        <p>Boshlang'ichdan mukammalgacha</p>
+                    </a>
+                    <a href="course.html?type=cpp" class="lang-card">
+                        <div class="lang-icon cpp-icon float-anim" style="animation-delay: 0.2s;"><i
+                                class="fas fa-code"></i></div>
+                        <h3>C++ va Algoritmlar</h3>
+                        <p>Dasturlash asoslari</p>
+                    </a>
+                    <a href="course.html?type=js" class="lang-card">
+                        <div class="lang-icon js-icon float-anim" style="animation-delay: 0.4s;"><i
+                                class="fab fa-js"></i></div>
+                        <h3>JavaScript</h3>
+                        <p>Web dasturlash</p>
+                    </a>
+                    <a href="course.html?type=web" class="lang-card">
+                        <div class="lang-icon float-anim" style="color: #264de4; animation-delay: 0.6s;"><i
+                                class="fab fa-css3-alt"></i></div>
+                        <h3>CSS darslari</h3>
+                        <p>Dizayn va Stil berish</p>
+                    </a>
+                    <a href="course.html?type=php" class="lang-card">
+                        <div class="lang-icon php-icon float-anim" style="animation-delay: 0.8s;"><i
+                                class="fab fa-php"></i></div>
+                        <h3>PHP Backend</h3>
+                        <p>Server tomon dasturlash</p>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Quick Test Section -->
+            <div class="reveal">
+                <h2 class="section-title">Testlar Bo'limi</h2>
+                <div class="grid">
+                    <a href="tests.html" class="lang-card"
+                        style="background: linear-gradient(135deg, rgba(40, 167, 69, 0.1), rgba(0, 210, 255, 0.1));">
+                        <div class="lang-icon" style="color: var(--primary);"><i class="fas fa-vial"></i></div>
+                        <h3>Barcha Testlar</h3>
+                        <p>Bilimingizni sinab ko'ring</p>
+                    </a>
+                    <a href="profile.html#resultsGrid" class="lang-card"
+                        style="background: linear-gradient(135deg, rgba(255, 0, 122, 0.1), rgba(58, 123, 213, 0.1));">
+                        <div class="lang-icon" style="color: var(--secondary);"><i class="fas fa-trophy"></i></div>
+                        <h3>Mening Natijalarim</h3>
+                        <p>Oxirgi test natijalari</p>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Recent Videos -->
+            <div class="reveal">
+                <h2 class="section-title">Oxirgi Videolar</h2>
+                <div class="grid" id="latestVideosGrid">
+                    <!-- Javascript will populate this -->
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="js/videos.js"></script>
+    <script src="js/script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Render latest 9 videos
+            renderVideoGrid('latestVideosGrid', null, 9);
+
+            // Show tasks count
+            const tasks = JSON.parse(localStorage.getItem('tasks') || '[]');
+            const currentUser = JSON.parse(localStorage.getItem('currentUser') || '{}');
+
+            if (currentUser.email) {
+                const userSubmissions = JSON.parse(localStorage.getItem('submissions_' + currentUser.email) || '[]');
+                const pendingTasks = tasks.filter(t => !userSubmissions.find(s => s.taskId === t.id));
+                const statsTaskCount = document.getElementById('statsTaskCount');
+                if (statsTaskCount) {
+                    statsTaskCount.innerText = tasks.length;
+                }
+            }
+        });
+    </script>
+
+</body>
+
+</html>

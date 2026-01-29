@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panelga Kirish | Code Uz</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            min-height: 100vh;
+        }
+
+        .guide-container {
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 20px;
+        }
+
+        .guide-header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+            animation: slideDown 0.5s ease;
+        }
+
+        .guide-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .guide-header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .guide-card {
+            background: rgba(30, 30, 30, 0.95);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 25px;
+            backdrop-filter: blur(10px);
+            animation: slideUp 0.5s ease;
+        }
+
+        .guide-card h2 {
+            color: #00d2ff;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.8rem;
+        }
+
+        .guide-card h3 {
+            color: #fff;
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+
+        .step-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .step-list li {
+            padding: 12px 15px;
+            margin-bottom: 10px;
+            background: rgba(0, 122, 204, 0.1);
+            border-left: 4px solid var(--primary);
+            border-radius: 8px;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .step-number {
+            background: var(--primary);
+            color: white;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .credentials-box {
+            background: rgba(39, 174, 96, 0.15);
+            border: 2px solid #27ae60;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .credentials-box h4 {
+            color: #27ae60;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+
+        .credential-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(39, 174, 96, 0.2);
+            color: white;
+        }
+
+        .credential-item:last-child {
+            border-bottom: none;
+        }
+
+        .credential-label {
+            color: #27ae60;
+            font-weight: bold;
+            min-width: 100px;
+        }
+
+        .credential-value {
+            color: #fff;
+            font-family: monospace;
+            font-size: 1.1rem;
+            padding: 5px 10px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 5px;
+            flex: 1;
+            text-align: right;
+        }
+
+        .copy-btn {
+            background: var(--primary);
+            border: none;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-left: 10px;
+            transition: 0.3s;
+            font-size: 0.85rem;
+        }
+
+        .copy-btn:hover {
+            opacity: 0.8;
+        }
+
+        .alert {
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .alert-success {
+            background: rgba(39, 174, 96, 0.2);
+            border-left: 4px solid #27ae60;
+            color: #27ae60;
+        }
+
+        .alert-warning {
+            background: rgba(243, 156, 18, 0.2);
+            border-left: 4px solid #f39c12;
+            color: #f39c12;
+        }
+
+        .alert-info {
+            background: rgba(52, 152, 219, 0.2);
+            border-left: 4px solid #3498db;
+            color: #3498db;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: bold;
+            transition: 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, var(--primary), #00d2ff);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 122, 204, 0.4);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .faq-section {
+            margin-top: 20px;
+        }
+
+        .faq-item {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .faq-item:hover {
+            background: rgba(0, 122, 204, 0.2);
+        }
+
+        .faq-item h4 {
+            color: #00d2ff;
+            margin: 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .faq-item p {
+            color: rgba(255, 255, 255, 0.8);
+            margin: 10px 0 0 0;
+            display: none;
+        }
+
+        .faq-item.active p {
+            display: block;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .feature-item {
+            background: rgba(0, 122, 204, 0.1);
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid var(--primary);
+        }
+
+        .feature-item i {
+            color: var(--primary);
+            font-size: 1.5rem;
+            margin-right: 10px;
+        }
+
+        .feature-item h4 {
+            color: white;
+            margin: 0;
+        }
+
+        .feature-item p {
+            color: rgba(255, 255, 255, 0.7);
+            margin: 5px 0 0 0;
+            font-size: 0.9rem;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .guide-header h1 {
+                font-size: 1.8rem;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .credential-item {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .credential-value {
+                width: 100%;
+                text-align: left;
+                margin-top: 5px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="guide-container">
+        <div class="guide-header">
+            <h1><i class="fas fa-shield-alt"></i> Admin Panel Qo'llanmasi</h1>
+            <p>Code Uz platformasining boshqaruv panelida ishlamani bilib oling</p>
+        </div>
+
+        <!-- Admin Panelga Kirish -->
+        <div class="guide-card">
+            <h2><i class="fas fa-sign-in-alt"></i> Admin Panelga Kirish</h2>
+
+            <div class="alert alert-info">
+                <i class="fas fa-info-circle"></i>
+                <span>Avvalo, admin hisob yaratishingiz kerak</span>
+            </div>
+
+            <h3>📋 Qadamlar:</h3>
+            <ol class="step-list">
+                <li>
+                    <div class="step-number">1</div>
+                    <span><strong>Login sahifasiga o'ting</strong> → <code>login.html</code></span>
+                </li>
+                <li>
+                    <div class="step-number">2</div>
+                    <span><strong>"Admin Hisob"</strong> bo'limini topib oching</span>
+                </li>
+                <li>
+                    <div class="step-number">3</div>
+                    <span><strong>"Admin Hisob Yaratish"</strong> tugmasini bosing</span>
+                </li>
+                <li>
+                    <div class="step-number">4</div>
+                    <span>Admin hisobi <strong>avtomatik yaratiladi</strong></span>
+                </li>
+                <li>
+                    <div class="step-number">5</div>
+                    <span>Pastda ko'rsatilgan <strong>login va parol</strong> bilan kirish</span>
+                </li>
+            </ol>
+
+            <div class="credentials-box">
+                <h4>✅ Default Admin Hisob</h4>
+                <div class="credential-item">
+                    <span class="credential-label">Email:</span>
+                    <span class="credential-value">admin@codeuz.com</span>
+                    <button class="copy-btn" onclick="copyToClipboard('admin@codeuz.com')">
+                        <i class="fas fa-copy"></i> Nusxala
+                    </button>
+                </div>
+                <div class="credential-item">
+                    <span class="credential-label">Parol:</span>
+                    <span class="credential-value">Admin@12345</span>
+                    <button class="copy-btn" onclick="copyToClipboard('Admin@12345')">
+                        <i class="fas fa-copy"></i> Nusxala
+                    </button>
+                </div>
+            </div>
+
+            <div class="alert alert-success">
+                <i class="fas fa-check-circle"></i>
+                <span><strong>Tayyor!</strong> Endi kirishingiz mumkin</span>
+            </div>
+        </div>
+
+        <!-- Admin Panel Funksiyalari -->
+        <div class="guide-card">
+            <h2><i class="fas fa-tools"></i> Admin Panel Funksiyalari</h2>
+
+            <div class="feature-grid">
+                <div class="feature-item">
+                    <i class="fas fa-chart-line"></i>
+                    <h4>Statistika</h4>
+                    <p>Barcha muhim ma'lumotlarni ko'ring</p>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-users"></i>
+                    <h4>Foydalanuvchi Boshqaruvi</h4>
+                    <p>Foydalanuvchi qo'shish, tahrir, o'chirish</p>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-search"></i>
+                    <h4>Qidiruv</h4>
+                    <p>Foydalanuvchilarni ism/email bo'yicha qidiring</p>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-history"></i>
+                    <h4>Faoliyat Jurnali</h4>
+                    <p>Barcha foydalanuvchi faoliyatini ko'ring</p>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-sort"></i>
+                    <h4>Pagination</h4>
+                    <p>Sahifalar orasida harakatlaning</p>
+                </div>
+                <div class="feature-item">
+                    <i class="fas fa-lock"></i>
+                    <h4>Xavfsizlik</h4>
+                    <p>Admin-only kirish huquqi</p>
+                </div>
+            </div>
+
+            <h3>📊 Bosh Sahifa (Dashboard)</h3>
+            <p>Asosiy statistikani ko'ring:</p>
+            <ul class="step-list">
+                <li>
+                    <div class="step-number">👥</div>
+                    <span><strong>Jami Foydalanuvchilar</strong> - Barcha ro'yxatdan o'tgan foydalanuvchilar</span>
+                </li>
+                <li>
+                    <div class="step-number">📅</div>
+                    <span><strong>Bugun Ro'yxatdan O'tganlar</strong> - Bugun qo'shilgan yangi foydalanuvchilar</span>
+                </li>
+                <li>
+                    <div class="step-number">▶️</div>
+                    <span><strong>Videolar Ko'rildi</strong> - Jami soni</span>
+                </li>
+                <li>
+                    <div class="step-number">✏️</div>
+                    <span><strong>Testlar Bajarildi</strong> - Jami soni</span>
+                </li>
+            </ul>
+
+            <h3>👥 Foydalanuvchi Boshqaruvi</h3>
+            <p><strong>Qilishmiz mumkin:</strong></p>
+            <ul class="step-list">
+                <li>
+                    <div class="step-number">✅</div>
+                    <span><strong>Barcha foydalanuvchilarni ko'rish</strong> - Jadvallarda</span>
+                </li>
+                <li>
+                    <div class="step-number">✅</div>
+                    <span><strong>Foydalanuvchi qo'shish</strong> - "Yangi Foydalanuvchi" tugmasi</span>
+                </li>
+                <li>
+                    <div class="step-number">✅</div>
+                    <span><strong>Foydalanuvchini tahrirla</strong> - "Tahrir" tugmasi</span>
+                </li>
+                <li>
+                    <div class="step-number">✅</div>
+                    <span><strong>Foydalanuvchini o'chirish</strong> - "O'chirish" tugmasi</span>
+                </li>
+                <li>
+                    <div class="step-number">✅</div>
+                    <span><strong>Qidirish</strong> - Ism yoki email bo'yicha</span>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Parol Talablari -->
+        <div class="guide-card">
+            <h2><i class="fas fa-lock"></i> Parol Talablari</h2>
+
+            <div class="alert alert-warning">
+                <i class="fas fa-exclamation-triangle"></i>
+                <span><strong>Muhim!</strong> Kuchli parollar talab qilinadi</span>
+            </div>
+
+            <p>Parol quyidagi talablarga javob berishi kerak:</p>
+            <ul class="step-list">
+                <li>
+                    <div class="step-number">8️⃣</div>
+                    <span>Kamida <strong>8 ta belgisi</strong></span>
+                </li>
+                <li>
+                    <div class="step-number">🔤</div>
+                    <span><strong>Boshqa harf</strong> (A-Z)</span>
+                </li>
+                <li>
+                    <div class="step-number">🔡</div>
+                    <span><strong>Kichik harf</strong> (a-z)</span>
+                </li>
+                <li>
+                    <div class="step-number">🔢</div>
+                    <span><strong>Raqam</strong> (0-9)</span>
+                </li>
+                <li>
+                    <div class="step-number">⚡</div>
+                    <span><strong>Maxsus belgi</strong> (!@#$%^&* va boshqalar)</span>
+                </li>
+            </ul>
+
+            <div class="alert alert-success">
+                <i class="fas fa-check-circle"></i>
+                <span><strong>To'g'ri misol:</strong> <code>Admin@12345</code></span>
+            </div>
+        </div>
+
+        <!-- FAQ -->
+        <div class="guide-card">
+            <h2><i class="fas fa-question-circle"></i> Tez-tez Soʻraladigan Savollar</h2>
+
+            <div class="faq-section">
+                <div class="faq-item">
+                    <h4 onclick="toggleFaq(this)">
+                        ❓ Admin hisobini qanday yarataman?
+                        <i class="fas fa-chevron-down"></i>
+                    </h4>
+                    <p>Login sahifasida "Admin Hisob" bo'limini topib "Admin Hisob Yaratish" tugmasini bosing. Admin hisobi avtomatik yaratiladi va sizga credentials beriladi.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h4 onclick="toggleFaq(this)">
+                        ❓ Admin panelga kira olmaypman?
+                        <i class="fas fa-chevron-down"></i>
+                    </h4>
+                    <p>Email va parol to'g'ri kiritilganligini tekshiring. Admin hisob mavjudligini browser konsolida (F12) localhost storage'da tekshiring.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h4 onclick="toggleFaq(this)">
+                        ❓ Foydalanuvchini qanday o'chiraman?
+                        <i class="fas fa-chevron-down"></i>
+                    </h4>
+                    <p>Foydalanuvchilar tabledasidan "O'chirish" tugmasini bosing va tasdiqlang. Foydalanuvchi to'liq o'chiriladi.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h4 onclick="toggleFaq(this)">
+                        ❓ Parolni qanday o'zgartiram?
+                        <i class="fas fa-chevron-down"></i>
+                    </h4>
+                    <p>Foydalanuvchini "Tahrir" tugmasi orqali oching va yangi parolni kiriting. Eski parol qoqiladi (ixtiyoriy).</p>
+                </div>
+
+                <div class="faq-item">
+                    <h4 onclick="toggleFaq(this)">
+                        ❓ Statistika nima ko'rsatadi?
+                        <i class="fas fa-chevron-down"></i>
+                    </h4>
+                    <p>Statistika barcha foydalanuvchilar uchun jami ko'rilgan videolar, bajarilgan testlar va bugun ro'yxatdan o'tganlar sonini ko'rsatadi.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h4 onclick="toggleFaq(this)">
+                        ❓ Admin paneldan qanday chiqaman?
+                        <i class="fas fa-chevron-down"></i>
+                    </h4>
+                    <p>Sidebar'da "Chiqish" tugmasini bosing. Siz login sahifasiga qaytarasiz.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="guide-card" style="text-align: center;">
+            <h2><i class="fas fa-play"></i> Boshlanish</h2>
+            <p style="color: rgba(255,255,255,0.8); margin-bottom: 30px;">Tayyor bo'ldingizmi? Quyidagi tugmalar orqali boshlangi:</p>
+
+            <div class="action-buttons" style="justify-content: center;">
+                <a href="login.html" class="btn btn-primary">
+                    <i class="fas fa-sign-in-alt"></i> Login Sahifasiga O'tish
+                </a>
+                <a href="index.html" class="btn btn-secondary">
+                    <i class="fas fa-home"></i> Bosh Sahifaga O'tish
+                </a>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div style="text-align: center; color: rgba(255,255,255,0.5); margin-top: 40px; padding: 20px;">
+            <p>Admin Paneli | Code Uz Platform | 2026</p>
+        </div>
+    </div>
+
+    <script>
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(text).then(() => {
+                alert('✅ Nusxalab olindi: ' + text);
+            });
+        }
+
+        function toggleFaq(element) {
+            const parent = element.parentElement;
+            parent.classList.toggle('active');
+            
+            // Close other items
+            document.querySelectorAll('.faq-item').forEach(item => {
+                if (item !== parent) {
+                    item.classList.remove('active');
+                }
+            });
+        }
+
+        // Add smooth animations on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            const cards = document.querySelectorAll('.guide-card');
+            cards.forEach((card, index) => {
+                card.style.animationDelay = `${index * 0.1}s`;
+            });
+        });
+    </script>
+</body>
+
+</html>

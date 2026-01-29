@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mening Profilim | Code Uz</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .profile-header {
+            background: var(--dark-surface);
+            padding: 40px;
+            border-radius: 15px;
+            margin-bottom: 40px;
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            border: 1px solid var(--border);
+        }
+
+        .profile-avatar {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(45deg, var(--primary), #00d2ff);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3.5rem;
+            color: white;
+        }
+
+        .profile-info h1 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .profile-info p {
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+        }
+
+        .profile-stats {
+            display: flex;
+            gap: 30px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary);
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 50px;
+            color: var(--text-secondary);
+        }
+
+        .empty-state i {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            opacity: 0.5;
+        }
+
+        .edit-btn {
+            background: linear-gradient(45deg, var(--primary), #00d2ff);
+            border: none;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .edit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 122, 204, 0.4);
+        }
+
+        .profile-avatar {
+            position: relative;
+            cursor: pointer;
+        }
+
+        .avatar-upload-overlay {
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: 0.3s;
+        }
+
+        .profile-avatar:hover .avatar-upload-overlay {
+            opacity: 1;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: var(--dark-surface);
+            padding: 30px;
+            border-radius: 15px;
+            border: 1px solid var(--border);
+            max-width: 500px;
+            width: 90%;
+            animation: slideUp 0.3s ease;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .modal-header h2 {
+            margin: 0;
+            color: white;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .close-modal:hover {
+            color: white;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--text-secondary);
+            font-weight: bold;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            color: white;
+            font-size: 1rem;
+            transition: 0.3s;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .file-upload-box {
+            border: 2px dashed var(--primary);
+            border-radius: 8px;
+            padding: 30px;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.3s;
+            background: rgba(0, 122, 204, 0.05);
+        }
+
+        .file-upload-box:hover {
+            background: rgba(0, 122, 204, 0.1);
+            border-color: #00d2ff;
+        }
+
+        .file-upload-box i {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .file-upload-box p {
+            color: var(--text-secondary);
+            margin: 0;
+        }
+
+        .preview-image {
+            max-width: 100%;
+            max-height: 200px;
+            border-radius: 8px;
+            margin-top: 10px;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+            margin-top: 25px;
+            padding-top: 15px;
+            border-top: 1px solid var(--border);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .profile-avatar img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(30px);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-logo">
+                <i class="fas fa-code"></i>
+                <span>Code Uz</span>
+            </div>
+            <nav class="sidebar-menu">
+                <a href="index.html" class="menu-item">
+                    <i class="fas fa-home"></i>
+                    <span>Bosh Sahifa</span>
+                </a>
+                <a href="course.html?type=python" class="menu-item">
+                    <i class="fab fa-python"></i>
+                    <span>Python</span>
+                </a>
+                <a href="course.html?type=cpp" class="menu-item">
+                    <i class="fas fa-code"></i>
+                    <span>C++</span>
+                </a>
+                <a href="course.html?type=js" class="menu-item">
+                    <i class="fab fa-js"></i>
+                    <span>JavaScript</span>
+                </a>
+                <a href="course.html?type=web" class="menu-item">
+                    <i class="fab fa-css3-alt"></i>
+                    <span>CSS</span>
+                </a>
+                <a href="course.html?type=php" class="menu-item">
+                    <i class="fab fa-php"></i>
+                    <span>PHP</span>
+                </a>
+                <a href="developer.html" class="menu-item">
+                    <i class="fas fa-lightbulb"></i>
+                    <span>Dasturchi maslahatlari</span>
+                </a>
+                <a href="tests.html" class="menu-item">
+                    <i class="fas fa-vial"></i>
+                    <span>Testlar</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Global Header -->
+            <header class="top-header">
+                <div class="search-box-header">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="globalSearch" placeholder="Video qidirish (shu bo'limdan)...">
+                </div>
+                <div class="header-actions" style="display: flex; gap: 15px; align-items: center;">
+                    <button id="themeToggle" class="theme-btn"
+                        style="background: var(--glass); border: 1px solid var(--glass-border); color: var(--text-primary); padding: 8px 12px; border-radius: 10px; cursor: pointer;">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                </div>
+            </header>
+            <button class="menu-toggle"><i class="fas fa-bars"></i></button>
+
+            <div class="profile-header">
+                <div class="profile-avatar" id="profileAvatarContainer">
+                    <i class="fas fa-user" id="avatarIcon"></i>
+                    <div class="avatar-upload-overlay">
+                        <i class="fas fa-camera"></i>
+                    </div>
+                    <img id="avatarImage" style="display: none;" alt="Profile Picture">
+                    <input type="file" id="avatarInput" accept="image/*" style="display: none;">
+                </div>
+                <div class="profile-info">
+                    <h1 id="userName">Yuklanmoqda...</h1>
+                    <p id="userEmail">yuklanmoqda...</p>
+                    <div class="profile-stats">
+                        <div class="stat-item">
+                            <span class="stat-value" id="savedCount">0</span>
+                            <span class="stat-label">Saqlanganlar</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-value" id="profileQuizCount">0</span>
+                            <span class="stat-label">Testlar</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-value">Beginner</span>
+                            <span class="stat-label">Daraja</span>
+                        </div>
+                    </div>
+                    <button class="edit-btn" id="editProfileBtn" style="margin-top: 15px;">
+                        <i class="fas fa-edit"></i> Profilni o'zgartirish
+                    </button>
+                </div>
+            </div>
+
+            <!-- Saved Videos -->
+            <div class="section-header">
+                <h2 class="section-title" style="border:none; margin:0;">Saqlangan Videolar</h2>
+            </div>
+
+            <div class="grid" id="savedGrid" style="margin-bottom: 50px;">
+                <!-- Javascript will populate this -->
+            </div>
+
+            <!-- Quiz Results -->
+            <div>
+                <div class="section-header">
+                    <h2 class="section-title" style="border:none; margin:0;">Test Natijalari</h2>
+                </div>
+                <div id="resultsGrid" class="results-list">
+                    <!-- Javascript will populate this -->
+                </div>
+
+                <h3 style="margin: 30px 0 15px; color: white; display: flex; align-items: center; gap: 10px;">
+                    <i class="fas fa-trophy" style="color: #ffd700;"></i> Top Reyting (Sizniki)
+                </h3>
+                <div id="leaderboardGrid" class="results-list">
+                    <!-- Top scores will be injected here -->
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Edit Profile Modal -->
+    <div class="modal" id="editProfileModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Profilni o'zgartirish</h2>
+                <button class="close-modal" id="closeModal">&times;</button>
+            </div>
+
+            <div class="form-group">
+                <label>Profilga rasm joylang</label>
+                <div class="file-upload-box" id="fileUploadBox">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    <p>Rasmni shunga bosing yoki drag and drop qiling</p>
+                </div>
+                <img id="previewImage" class="preview-image" style="display: none;" alt="Preview">
+            </div>
+
+            <div class="form-group">
+                <label>Ismingiz</label>
+                <input type="text" id="editNameInput" placeholder="Ismingizni kiriting">
+            </div>
+
+            <div class="modal-actions">
+                <button class="btn-secondary" id="cancelBtn">Bekor qilish</button>
+                <button class="edit-btn" id="saveProfileBtn">
+                    <i class="fas fa-save"></i> Saqlash
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Style for results list -->
+    <style>
+        .results-list {
+            background: var(--dark-surface);
+            border-radius: 15px;
+            padding: 20px;
+            border: 1px solid var(--border);
+        }
+
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .result-item:last-child {
+            border-bottom: none;
+        }
+
+        .result-info h4 {
+            color: var(--primary);
+            text-transform: uppercase;
+            margin-bottom: 5px;
+        }
+
+        .result-info span {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .result-badge {
+            background: rgba(0, 122, 204, 0.2);
+            color: var(--primary);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+
+        .empty-results {
+            color: var(--text-secondary);
+            text-align: center;
+            padding: 20px;
+        }
+    </style>
+
+    <script src="js/videos.js"></script>
+    <script src="js/script.js"></script>
+    <script>
+        // Toast notification function
+        function showToast(message, type = 'info') {
+            let container = document.getElementById('toastContainer');
+            if (!container) {
+                container = document.createElement('div');
+                container.id = 'toastContainer';
+                container.className = 'toast-container';
+                container.style.cssText = `
+                    position: fixed;
+                    top: 20px;
+                    right: 20px;
+                    z-index: 9999;
+                `;
+                document.body.appendChild(container);
+            }
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            toast.style.cssText = `
+                background: ${type === 'success' ? '#27ae60' : type === 'error' ? '#e74c3c' : '#3498db'};
+                color: white;
+                padding: 15px 20px;
+                border-radius: 8px;
+                margin-bottom: 10px;
+                animation: slideInRight 0.3s ease;
+                display: flex;
+                align-items: center;
+                gap: 10px;
+            `;
+            const icon = type === 'success' ? '✅' : type === 'error' ? '❌' : 'ℹ️';
+            toast.innerHTML = `<span>${icon}</span><span>${message}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        let selectedImageFile = null;
+
+        // Modal elements
+        const editProfileModal = document.getElementById('editProfileModal');
+        const editProfileBtn = document.getElementById('editProfileBtn');
+        const closeModal = document.getElementById('closeModal');
+        const cancelBtn = document.getElementById('cancelBtn');
+        const saveProfileBtn = document.getElementById('saveProfileBtn');
+        const fileUploadBox = document.getElementById('fileUploadBox');
+        const avatarInput = document.getElementById('avatarInput');
+        const previewImage = document.getElementById('previewImage');
+        const editNameInput = document.getElementById('editNameInput');
+        const avatarContainer = document.getElementById('profileAvatarContainer');
+
+        // Open modal
+        editProfileBtn.addEventListener('click', () => {
+            const user = JSON.parse(localStorage.getItem('currentUser') || '{}');
+            editNameInput.value = user.name || '';
+            previewImage.style.display = 'none';
+            selectedImageFile = null;
+            editProfileModal.classList.add('active');
+        });
+
+        // Close modal
+        const closeEditModal = () => {
+            editProfileModal.classList.remove('active');
+            selectedImageFile = null;
+            previewImage.style.display = 'none';
+        };
+
+        closeModal.addEventListener('click', closeEditModal);
+        cancelBtn.addEventListener('click', closeEditModal);
+
+        // Close modal when clicking outside
+        editProfileModal.addEventListener('click', (e) => {
+            if (e.target === editProfileModal) {
+                closeEditModal();
+            }
+        });
+
+        // File upload click
+        avatarContainer.addEventListener('click', () => {
+            avatarInput.click();
+        });
+
+        fileUploadBox.addEventListener('click', () => {
+            avatarInput.click();
+        });
+
+        // File input change
+        avatarInput.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (file) {
+                // Validate file size (max 5MB)
+                if (file.size > 5 * 1024 * 1024) {
+                    showToast('Rasm 5MB dan katta bo\'lmasligi kerak!', 'error');
+                    return;
+                }
+
+                // Validate file type
+                if (!file.type.startsWith('image/')) {
+                    showToast('Iltimos, rasm fayli tanlang!', 'error');
+                    return;
+                }
+
+                selectedImageFile = file;
+                const reader = new FileReader();
+                reader.onload = (event) => {
+                    previewImage.src = event.target.result;
+                    previewImage.style.display = 'block';
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        // Drag and drop
+        fileUploadBox.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            fileUploadBox.style.background = 'rgba(0, 122, 204, 0.2)';
+        });
+
+        fileUploadBox.addEventListener('dragleave', () => {
+            fileUploadBox.style.background = 'rgba(0, 122, 204, 0.05)';
+        });
+
+        fileUploadBox.addEventListener('drop', (e) => {
+            e.preventDefault();
+            fileUploadBox.style.background = 'rgba(0, 122, 204, 0.05)';
+            const file = e.dataTransfer.files[0];
+            if (file) {
+                avatarInput.files = e.dataTransfer.files;
+                const event = new Event('change', { bubbles: true });
+                avatarInput.dispatchEvent(event);
+            }
+        });
+
+        // Save profile
+        saveProfileBtn.addEventListener('click', () => {
+            const newName = editNameInput.value.trim();
+
+            if (!newName) {
+                showToast('Ism bo\'sh bo\'lishi mumkin emas!', 'error');
+                return;
+            }
+
+            // Get current user
+            const user = JSON.parse(localStorage.getItem('currentUser') || '{}');
+            user.name = newName;
+
+            // Save avatar image if selected
+            if (selectedImageFile) {
+                const reader = new FileReader();
+                reader.onload = (event) => {
+                    user.avatar = event.target.result;
+                    localStorage.setItem('currentUser', JSON.stringify(user));
+                    showToast('Profil muvaffaqiyatli yangilandi!', 'success');
+                    setTimeout(() => {
+                        location.reload();
+                    }, 1000);
+                };
+                reader.readAsDataURL(selectedImageFile);
+            } else {
+                localStorage.setItem('currentUser', JSON.stringify(user));
+                showToast('Profil muvaffaqiyatli yangilandi!', 'success');
+                setTimeout(() => {
+                    location.reload();
+                }, 1000);
+            }
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // Load User Info
+            const user = JSON.parse(localStorage.getItem('currentUser') || '{"email":"Mehmon"}');
+            const email = user.email;
+            const name = user.name || email.split('@')[0];
+            document.getElementById('userName').innerText = name;
+            document.getElementById('userEmail').innerText = email;
+
+            // Load avatar
+            const avatarIcon = document.getElementById('avatarIcon');
+            const avatarImage = document.getElementById('avatarImage');
+            const profileAvatarContainer = document.getElementById('profileAvatarContainer');
+
+            if (user.avatar) {
+                avatarIcon.style.display = 'none';
+                avatarImage.src = user.avatar;
+                avatarImage.style.display = 'block';
+            } else {
+                avatarIcon.style.display = 'flex';
+                avatarImage.style.display = 'none';
+            }
+
+            // Load Saved Videos
+            const emailKey = user.email || 'guest';
+
+            function getStorageKey(base) {
+                return user.email ? (base + '_' + user.email) : base;
+            }
+
+            const savedIds = JSON.parse(localStorage.getItem(getStorageKey('savedVideos')) || '[]');
+            document.getElementById('savedCount').innerText = savedIds.length;
+
+            const grid = document.getElementById('savedGrid');
+
+            if (savedIds.length === 0) {
+                grid.style.display = 'block';
+                grid.innerHTML = `
+                <div class="empty-state">
+                    <i class="far fa-bookmark"></i>
+                    <h3>Hozircha hech narsa saqlanmagan</h3>
+                    <p>Videolarni saqlash uchun "Saqlash" tugmasini bosing.</p>
+                    <a href="index.html" style="color:var(--primary); margin-top:10px; display:inline-block;">Videolarni ko'rish</a>
+                </div>
+            `;
+            } else {
+                savedIds.forEach(id => {
+                    const video = getVideoById(id);
+                    if (video) {
+                        const card = document.createElement('a');
+                        card.href = `watch.html?id=${video.id}`;
+                        card.className = 'video-card';
+                        card.innerHTML = `
+                        <div class="video-thumbnail">
+                            <img src="https://img.youtube.com/vi/${video.youtubeId}/maxresdefault.jpg" alt="Video">
+                            <span class="video-duration">${video.duration}</span>
+                        </div>
+                        <div class="video-info">
+                            <h3 class="video-title">${video.title}</h3>
+                            <div class="video-meta">
+                                <span>${video.date}</span>
+                                <span>${video.views} ko'rish</span>
+                            </div>
+                        </div>
+                    `;
+                        grid.appendChild(card);
+                    }
+                });
+            }
+
+            // Load Quiz Results
+            const results = JSON.parse(localStorage.getItem(getStorageKey('quizResults')) || '[]');
+            const resultsGrid = document.getElementById('resultsGrid');
+            document.getElementById('profileQuizCount').innerText = results.length;
+
+            if (results.length === 0) {
+                resultsGrid.innerHTML = '<div class="empty-results">Siz hali test topshirmagansiz.</div>';
+            } else {
+                results.forEach(res => {
+                    const item = document.createElement('div');
+                    item.className = 'result-item';
+                    item.innerHTML = `
+                    <div class="result-info">
+                        <h4>${res.type}</h4>
+                        <span>Sana: ${res.date}</span>
+                    </div>
+                    <div class="result-badge">
+                        ${res.score}/${res.total}
+                    </div>
+                `;
+                    resultsGrid.appendChild(item);
+                });
+            }
+
+            // Load Leaderboard (Top 3 scores)
+            const leaderGrid = document.getElementById('leaderboardGrid');
+            const topResults = [...results].sort((a, b) => (b.score / b.total) - (a.score / a.total)).slice(0, 3);
+
+            if (topResults.length === 0) {
+                leaderGrid.innerHTML = '<div class="empty-results">Top natijalar hali yo\'q.</div>';
+            } else {
+                topResults.forEach((res, idx) => {
+                    const item = document.createElement('div');
+                    item.className = 'result-item';
+                    item.style.borderLeft = `4px solid ${idx === 0 ? '#ffd700' : (idx === 1 ? '#c0c0c0' : '#cd7f32')}`;
+                    item.innerHTML = `
+                    <div class="result-info">
+                        <h4>#${idx + 1} ${res.type}</h4>
+                        <span>Natija: ${(res.score / res.total * 100).toFixed(0)}%</span>
+                    </div>
+                    <div class="result-badge" style="background: rgba(255,215,0,0.1)">
+                        ${res.score}/${res.total}
+                    </div>
+                `;
+                    leaderGrid.appendChild(item);
+                });
+            }
+        });
+    </script>
+</body>
+
+</html>

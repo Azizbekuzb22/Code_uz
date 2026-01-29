@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Topshiriqlar | Code Uz</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .tasks-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            padding: 20px;
+        }
+
+        .task-card {
+            background: var(--dark-surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px;
+            transition: 0.3s;
+        }
+
+        .task-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+            box-shadow: 0 10px 25px rgba(0, 122, 204, 0.2);
+        }
+
+        .task-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 15px;
+        }
+
+        .task-title {
+            color: white;
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin: 0;
+            flex: 1;
+        }
+
+        .task-difficulty {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .difficulty-easy {
+            background: rgba(39, 174, 96, 0.2);
+            color: #27ae60;
+        }
+
+        .difficulty-medium {
+            background: rgba(243, 156, 18, 0.2);
+            color: #f39c12;
+        }
+
+        .difficulty-hard {
+            background: rgba(231, 76, 60, 0.2);
+            color: #e74c3c;
+        }
+
+        .task-description {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        .task-deadline {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+
+        .task-points {
+            color: var(--primary);
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+        }
+
+        .task-status {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+
+        .status-badge {
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+
+        .status-pending {
+            background: rgba(52, 152, 219, 0.2);
+            color: #3498db;
+        }
+
+        .status-submitted {
+            background: rgba(155, 89, 182, 0.2);
+            color: #9b59b6;
+        }
+
+        .status-graded {
+            background: rgba(39, 174, 96, 0.2);
+            color: #27ae60;
+        }
+
+        .task-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-task {
+            flex: 1;
+            padding: 10px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .btn-view {
+            background: linear-gradient(45deg, var(--primary), #00d2ff);
+            color: white;
+        }
+
+        .btn-view:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 122, 204, 0.3);
+        }
+
+        .btn-submit {
+            background: linear-gradient(45deg, #27ae60, #2ecc71);
+            color: white;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(39, 174, 96, 0.3);
+        }
+
+        .empty-state {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--text-secondary);
+        }
+
+        .empty-state i {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            opacity: 0.5;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            overflow-y: auto;
+        }
+
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: var(--dark-surface);
+            padding: 30px;
+            border-radius: 15px;
+            border: 1px solid var(--border);
+            max-width: 600px;
+            width: 90%;
+            margin: 20px;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .modal-header h2 {
+            margin: 0;
+            color: white;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--text-secondary);
+            font-weight: bold;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 10px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            color: white;
+            font-size: 1rem;
+            font-family: inherit;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+            margin-top: 20px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, var(--primary), #00d2ff);
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            padding: 10px 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .filter-bar {
+            display: flex;
+            gap: 10px;
+            padding: 20px;
+            flex-wrap: wrap;
+            background: var(--dark-surface);
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+
+        .filter-btn {
+            padding: 8px 16px;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .filter-btn.active {
+            background: var(--primary);
+            border-color: var(--primary);
+        }
+
+        .filter-btn:hover {
+            border-color: var(--primary);
+        }
+
+        .tasks-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding: 20px;
+            background: var(--dark-surface);
+            border-radius: 12px;
+            border: 1px solid var(--border);
+        }
+
+        .tasks-header h1 {
+            margin: 0;
+            color: white;
+        }
+
+        .submission-item {
+            background: rgba(0, 122, 204, 0.1);
+            padding: 10px;
+            border-radius: 8px;
+            margin-top: 10px;
+            border-left: 3px solid var(--primary);
+        }
+
+        .submission-item p {
+            margin: 5px 0;
+            color: white;
+            font-size: 0.9rem;
+        }
+
+        .submission-label {
+            color: var(--text-secondary);
+            font-weight: bold;
+            display: block;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-content {
+            animation: slideUp 0.3s ease;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-logo">
+                <i class="fas fa-code"></i>
+                <span>Code Uz</span>
+            </div>
+            <nav class="sidebar-menu">
+                <a href="index.html" class="menu-item">
+                    <i class="fas fa-home"></i>
+                    <span>Bosh Sahifa</span>
+                </a>
+                <a href="course.html?type=python" class="menu-item">
+                    <i class="fab fa-python"></i>
+                    <span>Python</span>
+                </a>
+                <a href="course.html?type=cpp" class="menu-item">
+                    <i class="fas fa-code"></i>
+                    <span>C++</span>
+                </a>
+                <a href="course.html?type=js" class="menu-item">
+                    <i class="fab fa-js"></i>
+                    <span>JavaScript</span>
+                </a>
+                <a href="course.html?type=web" class="menu-item">
+                    <i class="fab fa-css3-alt"></i>
+                    <span>CSS</span>
+                </a>
+                <a href="course.html?type=php" class="menu-item">
+                    <i class="fab fa-php"></i>
+                    <span>PHP</span>
+                </a>
+                <a href="developer.html" class="menu-item">
+                    <i class="fas fa-lightbulb"></i>
+                    <span>Dasturchi maslahatlari</span>
+                </a>
+                <a href="tests.html" class="menu-item">
+                    <i class="fas fa-vial"></i>
+                    <span>Testlar</span>
+                </a>
+                <a href="tasks.html" class="menu-item active">
+                    <i class="fas fa-tasks"></i>
+                    <span>Topshiriqlar</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="top-header">
+                <div class="search-box-header">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="taskSearch" placeholder="Topshiriqlarni qidirishingiz...">
+                </div>
+                <div class="header-actions" style="display: flex; gap: 15px; align-items: center;">
+                    <button id="themeToggle" class="theme-btn"
+                        style="background: var(--glass); border: 1px solid var(--glass-border); color: var(--text-primary); padding: 8px 12px; border-radius: 10px; cursor: pointer;">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                </div>
+            </header>
+            <button class="menu-toggle"><i class="fas fa-bars"></i></button>
+
+            <!-- Tasks Header -->
+            <div class="tasks-header">
+                <div>
+                    <h1>Topshiriqlar</h1>
+                    <p style="color: var(--text-secondary); margin: 5px 0 0 0;">Barcha topshiriqlarni ko'ring va bajarib
+                        tashlang</p>
+                </div>
+            </div>
+
+            <!-- Filter Bar -->
+            <div class="filter-bar">
+                <button class="filter-btn active" onclick="filterTasks('all')">
+                    <i class="fas fa-list"></i> Barchasi
+                </button>
+                <button class="filter-btn" onclick="filterTasks('pending')">
+                    <i class="fas fa-clock"></i> Kutilmoqda
+                </button>
+                <button class="filter-btn" onclick="filterTasks('submitted')">
+                    <i class="fas fa-paper-plane"></i> Tashlandi
+                </button>
+                <button class="filter-btn" onclick="filterTasks('graded')">
+                    <i class="fas fa-check-circle"></i> Baholanadi
+                </button>
+            </div>
+
+            <!-- Tasks Grid -->
+            <div class="tasks-container" id="tasksContainer">
+                <!-- Populated by JavaScript -->
+            </div>
+        </main>
+    </div>
+
+    <!-- View Task Modal -->
+    <div class="modal" id="viewTaskModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="taskModalTitle">Topshiriq</h2>
+                <button class="close-modal" onclick="closeModal('viewTaskModal')">&times;</button>
+            </div>
+
+            <div id="taskModalBody" style="color: white; line-height: 1.6;">
+                <!-- Populated by JavaScript -->
+            </div>
+
+            <div class="modal-actions">
+                <button class="btn-secondary" onclick="closeModal('viewTaskModal')">Yopish</button>
+                <button class="btn-primary" id="submitTaskBtn" onclick="openSubmitModal()">
+                    <i class="fas fa-paper-plane"></i> Tashlash
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Submit Task Modal -->
+    <div class="modal" id="submitTaskModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Topshiriqni Tashlash</h2>
+                <button class="close-modal" onclick="closeModal('submitTaskModal')">&times;</button>
+            </div>
+
+            <div class="form-group">
+                <label>Topshiriqning javobini yozing</label>
+                <textarea id="submissionText" placeholder="Kodingizni yoki javobingizni bu yerga yozing..."></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>Qo'shimcha eslatma (ixtiyoriy)</label>
+                <textarea id="submissionNotes"
+                    placeholder="Topshiriqni bajarish jarayonida qoldirgan izohlaringiz..."></textarea>
+            </div>
+
+            <div class="modal-actions">
+                <button class="btn-secondary" onclick="closeModal('submitTaskModal')">Bekor qilish</button>
+                <button class="btn-primary" onclick="submitTask()">
+                    <i class="fas fa-check"></i> Tashlash
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/videos.js"></script>
+    <script src="js/script.js"></script>
+    <script>
+        let currentTaskId = null;
+        let filterStatus = 'all';
+
+        // Toast notification
+        function showToast(message, type = 'info') {
+            let container = document.getElementById('toastContainer');
+            if (!container) {
+                container = document.createElement('div');
+                container.id = 'toastContainer';
+                container.style.cssText = `
+                    position: fixed;
+                    top: 20px;
+                    right: 20px;
+                    z-index: 9999;
+                `;
+                document.body.appendChild(container);
+            }
+            const toast = document.createElement('div');
+            toast.style.cssText = `
+                background: ${type === 'success' ? '#27ae60' : type === 'error' ? '#e74c3c' : '#3498db'};
+                color: white;
+                padding: 15px 20px;
+                border-radius: 8px;
+                margin-bottom: 10px;
+                display: flex;
+                align-items: center;
+                gap: 10px;
+            `;
+            const icon = type === 'success' ? '✅' : type === 'error' ? '❌' : 'ℹ️';
+            toast.innerHTML = `<span>${icon}</span><span>${message}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        function getAllTasks() {
+            return JSON.parse(localStorage.getItem('tasks') || '[]');
+        }
+
+        function getTaskSubmissions() {
+            const user = JSON.parse(localStorage.getItem('currentUser') || '{}');
+            return JSON.parse(localStorage.getItem('submissions_' + user.email) || '[]');
+        }
+
+        function loadTasks() {
+            const tasks = getAllTasks();
+            const submissions = getTaskSubmissions();
+            const searchTerm = document.getElementById('taskSearch').value.toLowerCase();
+            const container = document.getElementById('tasksContainer');
+
+            let filtered = tasks.filter(task => {
+                const matchesSearch = task.title.toLowerCase().includes(searchTerm) ||
+                    task.description.toLowerCase().includes(searchTerm);
+
+                if (filterStatus === 'all') return matchesSearch;
+
+                const taskSubmission = submissions.find(s => s.taskId === task.id);
+                if (filterStatus === 'pending') return matchesSearch && !taskSubmission;
+                if (filterStatus === 'submitted') return matchesSearch && taskSubmission && !taskSubmission.graded;
+                if (filterStatus === 'graded') return matchesSearch && taskSubmission && taskSubmission.graded;
+
+                return matchesSearch;
+            });
+
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-clipboard-list"></i>
+                        <h3>Topshiriqlar yo'q</h3>
+                        <p>Siz uchun hali topshiriqlar berilmagan</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = filtered.map(task => {
+                const submission = submissions.find(s => s.taskId === task.id);
+                let statusBadge = '<span class="status-badge status-pending">Kutilmoqda</span>';
+
+                if (submission) {
+                    if (submission.graded) {
+                        statusBadge = `<span class="status-badge status-graded">Baholanadi: ${submission.grade}/100</span>`;
+                    } else {
+                        statusBadge = '<span class="status-badge status-submitted">Tashlandi</span>';
+                    }
+                }
+
+                return `
+                    <div class="task-card">
+                        <div class="task-header">
+                            <h3 class="task-title">${task.title}</h3>
+                            <span class="task-difficulty difficulty-${task.difficulty}">${task.difficulty}</span>
+                        </div>
+                        <p class="task-description">${task.description}</p>
+                        <div class="task-deadline">
+                            <i class="fas fa-calendar"></i>
+                            <span>${task.deadline}</span>
+                        </div>
+                        <div class="task-points">
+                            <i class="fas fa-star"></i> ${task.points} ball
+                        </div>
+                        <div class="task-status">
+                            ${statusBadge}
+                        </div>
+                        <div class="task-actions">
+                            <button class="btn-task btn-view" onclick="openTaskModal('${task.id}')">
+                                <i class="fas fa-eye"></i> Ko'rish
+                            </button>
+                            ${!submission ? `
+                                <button class="btn-task btn-submit" onclick="openSubmitFromCard('${task.id}')">
+                                    <i class="fas fa-plus"></i> Tashlash
+                                </button>
+                            ` : ''}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function filterTasks(status) {
+            filterStatus = status;
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            loadTasks();
+        }
+
+        function openTaskModal(taskId) {
+            currentTaskId = taskId;
+            const tasks = getAllTasks();
+            const task = tasks.find(t => t.id === taskId);
+            const submissions = getTaskSubmissions();
+            const submission = submissions.find(s => s.taskId === taskId);
+
+            if (task) {
+                document.getElementById('taskModalTitle').innerText = task.title;
+                let submissionHtml = '';
+
+                if (submission) {
+                    submissionHtml = `
+                        <div class="submission-item">
+                            <span class="submission-label">✅ Sizning tashlashingiz:</span>
+                            <p>${submission.text}</p>
+                            ${submission.notes ? `<p><strong>Izohlar:</strong> ${submission.notes}</p>` : ''}
+                            ${submission.graded ? `
+                                <p><strong>Baho:</strong> ${submission.grade}/100</p>
+                                ${submission.feedback ? `<p><strong>Fikr:</strong> ${submission.feedback}</p>` : ''}
+                            ` : '<p style="color: #f39c12;"><strong>Holatı:</strong> Baholash kuting...</p>'}
+                        </div>
+                    `;
+                }
+
+                document.getElementById('taskModalBody').innerHTML = `
+                    <h3>${task.title}</h3>
+                    <p><strong>Qiyinchilik:</strong> ${task.difficulty}</p>
+                    <p><strong>Ballar:</strong> ${task.points}</p>
+                    <p><strong>Vaqti tugadi:</strong> ${task.deadline}</p>
+                    <h4 style="margin-top: 20px;">Tavsif:</h4>
+                    <p>${task.description}</p>
+                    <h4>Talablar:</h4>
+                    <p>${task.requirements}</p>
+                    ${submissionHtml}
+                `;
+
+                document.getElementById('submitTaskBtn').style.display = submission ? 'none' : 'block';
+                document.getElementById('viewTaskModal').classList.add('active');
+            }
+        }
+
+        function openSubmitFromCard(taskId) {
+            currentTaskId = taskId;
+            openSubmitModal();
+        }
+
+        function openSubmitModal() {
+            document.getElementById('submissionText').value = '';
+            document.getElementById('submissionNotes').value = '';
+            document.getElementById('submitTaskModal').classList.add('active');
+        }
+
+        function submitTask() {
+            if (!currentTaskId) {
+                showToast('Topshiriq tanlanmagan', 'error');
+                return;
+            }
+
+            const text = document.getElementById('submissionText').value.trim();
+            const notes = document.getElementById('submissionNotes').value.trim();
+
+            if (!text) {
+                showToast('Iltimos, javob yozing', 'error');
+                return;
+            }
+
+            const user = JSON.parse(localStorage.getItem('currentUser') || '{}');
+            let submissions = JSON.parse(localStorage.getItem('submissions_' + user.email) || '[]');
+
+            submissions.push({
+                taskId: currentTaskId,
+                text: text,
+                notes: notes,
+                submittedAt: new Date().toLocaleString(),
+                graded: false,
+                grade: 0,
+                feedback: ''
+            });
+
+            localStorage.setItem('submissions_' + user.email, JSON.stringify(submissions));
+            showToast('Topshiriq tashlandi!', 'success');
+            closeModal('submitTaskModal');
+            closeModal('viewTaskModal');
+            loadTasks();
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            loadTasks();
+
+            document.getElementById('taskSearch').addEventListener('input', () => {
+                filterStatus = 'all';
+                document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+                document.querySelector('.filter-btn').classList.add('active');
+                loadTasks();
+            });
+
+            // Close modals on outside click
+            document.getElementById('viewTaskModal').addEventListener('click', (e) => {
+                if (e.target.id === 'viewTaskModal') closeModal('viewTaskModal');
+            });
+
+            document.getElementById('submitTaskModal').addEventListener('click', (e) => {
+                if (e.target.id === 'submitTaskModal') closeModal('submitTaskModal');
+            });
+        });
+    </script>
+</body>
+
+</html>

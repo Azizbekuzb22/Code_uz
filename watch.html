@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video Tomosha Qilish | Code Uz</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <a href="#main" class="skip-link">Sahifaga o'tish</a>
+    <div class="layout">
+        <aside class="sidebar">
+            <div class="sidebar-logo">
+                <i class="fas fa-code"></i>
+                <span>Code Uz</span>
+            </div>
+            <nav class="sidebar-menu">
+                <a href="index.html" class="menu-item"><i class="fas fa-home"></i> <span>Bosh Sahifa</span></a>
+                <a href="course.html?type=python" class="menu-item"><i class="fab fa-python"></i>
+                    <span>Python</span></a>
+                <a href="course.html?type=cpp" class="menu-item"><i class="fas fa-code"></i> <span>C++</span></a>
+                <a href="course.html?type=js" class="menu-item"><i class="fab fa-js"></i> <span>JavaScript</span></a>
+                <a href="course.html?type=web" class="menu-item"><i class="fab fa-css3-alt"></i> <span>CSS</span></a>
+                <a href="course.html?type=php" class="menu-item"><i class="fab fa-php"></i> <span>PHP</span></a>
+                <a href="developer.html" class="menu-item"><i class="fas fa-lightbulb"></i> <span>Dasturchi
+                        maslahatlari</span></a>
+                <a href="tests.html" class="menu-item"><i class="fas fa-vial"></i> <span>Testlar</span></a>
+            </nav>
+        </aside>
+
+        <main id="main" class="main-content">
+            <header class="top-header">
+                <div class="search-box-header">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="globalSearch" placeholder="Video qidirish (shu bo'limdan)...">
+                </div>
+                <div class="header-actions" style="display: flex; gap: 15px; align-items: center;">
+                    <button id="themeToggle" class="theme-btn"
+                        style="background: var(--glass); border: 1px solid var(--glass-border); color: var(--text-primary); padding: 8px 12px; border-radius: 10px; cursor: pointer;">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                </div>
+            </header>
+            <button class="menu-toggle"><i class="fas fa-bars"></i></button>
+
+            <!-- Video Player Section -->
+            <div class="video-detail reveal">
+                <div class="video-player">
+                    <div id="videoPlayerContainer">
+                        <iframe id="videoPlayer" src="" title="YouTube video player" frameborder="0"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            allowfullscreen onerror="showVideoError()">
+                        </iframe>
+                    </div>
+                    <div id="videoErrorMsg" style="display: none; background: rgba(0,0,0,0.8); color: #fff; 
+                                                     padding: 60px 20px; text-align: center; border-radius: 12px;
+                                                     min-height: 400px; display: flex; flex-direction: column;
+                                                     justify-content: center; align-items: center; gap: 20px;">
+                        <i class="fas fa-exclamation-circle" style="font-size: 3rem; color: #ff6b6b;"></i>
+                        <h3 style="margin: 0;">Video Ochilmadi</h3>
+                        <p style="color: #999; margin: 0;">Videoning ID'si to'g'ri bo'lmasligi yoki mavjud bo'lmasligi
+                            ehtimol.</p>
+                        <button class="btn-primary" onclick="location.reload()" style="margin-top: 10px;">
+                            <i class="fas fa-redo"></i> Qayta yuklash
+                        </button>
+                    </div>
+                </div>
+
+                <div class="video-header">
+                    <h1 id="videoTitle">Yuklanmoqda...</h1>
+                    <div class="video-actions">
+                        <button class="action-btn mark-watched-btn" id="markWatchedBtn">
+                            <i class="fas fa-check"></i>
+                            <span id="watchedText">Ko'rilgan deb belgilash</span>
+                        </button>
+                        <button class="action-btn" id="saveBtn">
+                            <i class="far fa-bookmark"></i>
+                            <span id="saveText">Saqlash</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div
+                    style="margin-top: 20px; padding: 20px; background: var(--glass); border-radius: 12px; border: 1px solid var(--glass-border);">
+                    <h3 style="color: var(--text-primary); margin-bottom: 10px;">Tavsif</h3>
+                    <p id="videoDescription" style="color: var(--text-secondary); line-height: 1.6;"></p>
+
+                    <div style="margin-top: 15px; display: flex; gap: 20px; flex-wrap: wrap;">
+                        <div>
+                            <i class="fas fa-eye" style="color: var(--primary);"></i>
+                            <span id="videoViews" style="color: var(--text-secondary); margin-left: 8px;"></span>
+                        </div>
+                        <div>
+                            <i class="fas fa-calendar" style="color: var(--primary);"></i>
+                            <span id="videoDate" style="color: var(--text-secondary); margin-left: 8px;"></span>
+                        </div>
+                        <div>
+                            <i class="fas fa-clock" style="color: var(--primary);"></i>
+                            <span id="videoDuration" style="color: var(--text-secondary); margin-left: 8px;"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Code Example Section -->
+                <div id="codeSection"
+                    style="margin-top: 20px; padding: 20px; background: var(--glass); border-radius: 12px; border: 1px solid var(--glass-border); display: none;">
+                    <h3 style="color: var(--text-primary); margin-bottom: 10px;">
+                        <i class="fas fa-code"></i> Kod Namunasi
+                    </h3>
+                    <pre id="codeExample"
+                        style="background: #1e1e1e; color: #d4d4d4; padding: 15px; border-radius: 8px; overflow-x: auto;"></pre>
+                </div>
+            </div>
+
+            <!-- Comments Section -->
+            <section class="comments-section">
+                <h3>Izohlar</h3>
+                <div class="comment-input-group">
+                    <input type="text" id="commentInput" placeholder="Fikringizni qoldiring...">
+                    <button class="comment-btn" onclick="addComment(currentVideoId)">Yuborish</button>
+                </div>
+                <div id="commentsList">
+                    <!-- Comments will be rendered here -->
+                </div>
+            </section>
+
+            <h2 class="section-title">Tavsiya etiladi</h2>
+            <div class="grid" id="relatedVideos">
+                <!-- Related videos will be injected here -->
+            </div>
+        </main>
+    </div>
+
+    <script src="js/videos.js"></script>
+    <script src="js/script.js"></script>
+    <script>
+        // Get video ID from URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const videoId = urlParams.get('id');
+        let currentVideoId = videoId;
+
+        if (!videoId) {
+            document.querySelector('.video-detail').innerHTML = `
+                <div style="text-align: center; padding: 60px 20px;">
+                    <i class="fas fa-exclamation-triangle" style="font-size: 4rem; color: var(--text-secondary); margin-bottom: 20px;"></i>
+                    <h2 style="color: var(--text-primary);">Video topilmadi</h2>
+                    <p style="color: var(--text-secondary); margin: 20px 0;">Iltimos, bosh sahifadan video tanlang.</p>
+                    <a href="index.html" style="display: inline-block; padding: 12px 24px; background: var(--primary); color: white; text-decoration: none; border-radius: 8px; font-weight: 600;">
+                        <i class="fas fa-home"></i> Bosh Sahifaga Qaytish
+                    </a>
+                </div>
+            `;
+        } else {
+            // Get video data
+            const video = getVideoById(videoId);
+
+            if (!video) {
+                document.querySelector('.video-detail').innerHTML = `
+                    <div style="text-align: center; padding: 60px 20px;">
+                        <i class="fas fa-exclamation-triangle" style="font-size: 4rem; color: var(--text-secondary); margin-bottom: 20px;"></i>
+                        <h2 style="color: var(--text-primary);">Video topilmadi</h2>
+                        <p style="color: var(--text-secondary); margin: 20px 0;">Bu video mavjud emas.</p>
+                        <a href="index.html" style="display: inline-block; padding: 12px 24px; background: var(--primary); color: white; text-decoration: none; border-radius: 8px; font-weight: 600;">
+                            <i class="fas fa-home"></i> Bosh Sahifaga Qaytish
+                        </a>
+                    </div>
+                `;
+            } else {
+                // Set video player
+                document.getElementById('videoPlayer').src = `https://www.youtube.com/embed/${video.youtubeId}`;
+                document.getElementById('videoTitle').innerText = video.title;
+                document.getElementById('videoDescription').innerText = video.description || video.content;
+                document.getElementById('videoViews').innerText = video.views + ' ko\'rish';
+                document.getElementById('videoDate').innerText = video.date;
+                document.getElementById('videoDuration').innerText = video.duration;
+
+                // Show code example if available
+                if (video.code) {
+                    document.getElementById('codeSection').style.display = 'block';
+                    document.getElementById('codeExample').innerText = video.code;
+                }
+
+                // Update watched button
+                function updateWatchedBtn() {
+                    const watched = JSON.parse(localStorage.getItem('watchedVideos') || '[]');
+                    const isWatched = watched.includes(videoId);
+                    const btn = document.getElementById('markWatchedBtn');
+                    const text = document.getElementById('watchedText');
+
+                    if (isWatched) {
+                        btn.classList.add('active');
+                        text.innerText = 'Ko\'rilgan ✓';
+                    } else {
+                        btn.classList.remove('active');
+                        text.innerText = 'Ko\'rilgan deb belgilash';
+                    }
+                }
+
+                // Update saved button
+                function updateSavedBtn() {
+                    const saved = JSON.parse(localStorage.getItem('savedVideos') || '[]');
+                    const isSaved = saved.includes(videoId);
+                    const btn = document.getElementById('saveBtn');
+                    const text = document.getElementById('saveText');
+                    const icon = btn.querySelector('i');
+
+                    if (isSaved) {
+                        btn.classList.add('saved');
+                        icon.className = 'fas fa-bookmark';
+                        text.innerText = 'Saqlangan ✓';
+                    } else {
+                        btn.classList.remove('saved');
+                        icon.className = 'far fa-bookmark';
+                        text.innerText = 'Saqlash';
+                    }
+                }
+
+                // Mark as watched
+                document.getElementById('markWatchedBtn').onclick = function () {
+                    toggleWatched(videoId);
+                    updateWatchedBtn();
+                };
+
+                // Save/Unsave video
+                document.getElementById('saveBtn').onclick = function () {
+                    toggleSaved(videoId);
+                    updateSavedBtn();
+                };
+
+                updateWatchedBtn();
+                updateSavedBtn();
+
+                // Render related videos
+                const relatedVideos = videos.filter(v => v.category === video.category && v.id !== videoId).slice(0, 6);
+                const relatedGrid = document.getElementById('relatedVideos');
+
+                if (relatedVideos.length > 0) {
+                    relatedGrid.innerHTML = relatedVideos.map(v => {
+                        const watched = JSON.parse(localStorage.getItem('watchedVideos') || '[]');
+                        const watchedTag = watched.includes(v.id) ? '<div class="watched-badge">✅ Ko\'rilgan</div>' : '';
+
+                        return `
+                            <a href="watch.html?id=${v.id}" class="video-card">
+                                <div class="video-thumbnail">
+                                    <img loading="lazy" src="https://img.youtube.com/vi/${v.youtubeId}/maxresdefault.jpg" 
+                                         alt="${v.title}"
+                                         onerror="this.src='https://img.youtube.com/vi/${v.youtubeId}/hqdefault.jpg'">
+                                    <span class="video-duration">${v.duration}</span>
+                                    ${watchedTag}
+                                </div>
+                                <div class="video-info">
+                                    <h3 class="video-title">${v.title}</h3>
+                                    <div class="video-meta">
+                                        <span>${v.date}</span>
+                                        <span>${v.views} ko'rish</span>
+                                    </div>
+                                </div>
+                            </a>
+                        `;
+                    }).join('');
+                } else {
+                    relatedGrid.innerHTML = '<p style="color: var(--text-secondary); text-align: center; padding: 40px;">Shu kategoriyada boshqa videolar yo\'q.</p>';
+                }
+
+                // Render comments
+                renderComments(videoId);
+            }
+        }
+
+        // Show error when video fails to load
+        function showVideoError() {
+            const container = document.getElementById('videoPlayerContainer');
+            const errorMsg = document.getElementById('videoErrorMsg');
+            if (container) container.style.display = 'none';
+            if (errorMsg) errorMsg.style.display = 'flex';
+        }
+    </script>
+</body>
+
+</html>
